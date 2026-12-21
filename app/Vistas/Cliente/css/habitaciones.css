@@ -1,0 +1,303 @@
+/*=============================================
+=============================================
+  PÁGINAS INTERIORES — HOTEL PORTOBELO
+  (banner interior, habitación, testimonios)
+  Usa los tokens definidos en style.css
+=============================================
+============================================*/
+
+/*---------------------------------------------
+  BANNER INTERIOR
+---------------------------------------------*/
+
+.bannerInterior{ position:relative; background:var(--ink); }
+
+.bannerInterior figure{
+	position:relative;
+	height:320px;
+	overflow:hidden;
+	margin:0;
+}
+
+.bannerInterior figure img{
+	width:100%;
+	height:100%;
+	object-fit:cover;
+	display:block;
+	filter:saturate(.9) brightness(.92);
+}
+
+/* Velo uniforme para que el texto blanco siempre se lea */
+.bannerInterior figure::before{
+	position:absolute;
+	content:"";
+	top:0; left:0;
+	width:100%;
+	height:100%;
+	background:linear-gradient(180deg,
+		rgba(10,22,34,.88) 0%,
+		rgba(10,22,34,.62) 55%,
+		rgba(10,22,34,.9) 100%);
+	z-index:1;
+}
+
+/*---------------------------------------------
+  INFO-HABITACIÓN
+---------------------------------------------*/
+
+.infoHabitacion{
+	position:relative;
+	margin-top:-20px;
+}
+
+.infoHabitacion .colIzqHabitaciones{
+	position:relative;
+	margin-top:-190px;
+	z-index:3;
+}
+
+/* Cabecera: regresar + categoría */
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion{ position:relative; }
+
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a,
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a h5{
+	color:#ffffff !important;
+	font-size:.78rem;
+	font-weight:600;
+	letter-spacing:.14em;
+	text-transform:uppercase;
+	line-height:1.4;
+	opacity:.85;
+	transition:.2s ease;
+}
+
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a:hover,
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a:hover h5{
+	color:var(--accent) !important;
+	opacity:1;
+}
+
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion .categoria{
+	color:#ffffff !important;
+	font-size:clamp(1.5rem,2.6vw,2.1rem);
+	font-weight:800;
+	letter-spacing:.18em;
+}
+
+/* Menú de temáticas (píldoras de cristal) */
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav{
+	display:flex;
+	flex-wrap:wrap;
+	gap:.3rem;
+	background:rgba(10,22,34,.5);
+	border:1px solid rgba(255,255,255,.16);
+	border-radius:var(--radius-pill);
+	padding:.35rem;
+	-webkit-backdrop-filter:blur(8px);
+	backdrop-filter:blur(8px);
+}
+
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li{ flex:1 1 auto; }
+
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li a{
+	color:rgba(255,255,255,.88) !important;
+	border:0 !important;
+	border-radius:var(--radius-pill);
+	font-size:.9rem;
+	font-weight:500;
+	padding:.5rem .9rem;
+	text-align:center;
+	white-space:nowrap;
+	transition:.2s ease;
+}
+
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li a:hover{
+	color:#fff !important;
+	background:rgba(255,255,255,.14);
+}
+
+.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li a.active{
+	color:#20130a !important;
+	background:var(--accent);
+	font-weight:700;
+}
+
+/*---------------------------------------------
+  GALERÍA / MULTIMEDIA DE LA HABITACIÓN
+---------------------------------------------*/
+
+.infoHabitacion .colIzqHabitaciones .slideHabitaciones{
+	border-radius:var(--radius);
+	overflow:hidden;
+	background:var(--bg-soft);
+}
+
+.infoHabitacion .colIzqHabitaciones .fa-angle-right:before,
+.infoHabitacion .colIzqHabitaciones .fa-angle-left:before{
+	background:transparent;
+	padding:0;
+	color:var(--primary);
+}
+
+.infoHabitacion .colIzqHabitaciones p{
+	color:var(--text);
+	line-height:1.85;
+}
+
+.infoHabitacion .colIzqHabitaciones .descripcionHabitacion h1{
+	color:var(--ink);
+	font-weight:800;
+}
+
+.colorTitulos{ color:var(--accent-dark); }
+
+/* Botones FOTOS / VIDEO / 360° */
+.colIzqHabitaciones button{
+	border-radius:var(--radius-pill);
+	background:var(--primary);
+	color:#fff;
+	border:none;
+	padding:.55rem 1.3rem;
+	font-size:.88rem;
+	font-weight:600;
+	letter-spacing:.05em;
+	transition:.2s ease;
+}
+
+.colIzqHabitaciones button:hover{
+	background:var(--primary-2);
+	transform:translateY(-2px);
+	box-shadow:var(--shadow-sm);
+}
+
+.colDerHabitaciones{ transition:.3s all; }
+
+/*---------------------------------------------
+  TESTIMONIOS
+---------------------------------------------*/
+
+.testimonios{
+	position:relative;
+	background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+	overflow:hidden;
+}
+
+.testimonios::before{
+	position:absolute;
+	content:"";
+	top:0; left:0;
+	width:100%;
+	height:100%;
+	background:radial-gradient(120% 95% at 85% 8%, rgba(217,164,65,.16) 0%, transparent 58%);
+}
+
+.testimonios h1{
+	position:relative;
+	color:#fff;
+	letter-spacing:.08em;
+}
+
+.testimonios h4{
+	position:relative;
+	color:#fff;
+	font-size:1.05rem;
+	letter-spacing:.02em;
+}
+
+.testimonios p{
+	position:relative;
+	color:rgba(255,255,255,.86);
+	font-size:.95rem;
+}
+
+.testimonios img{
+	position:relative;
+	border:3px solid rgba(255,255,255,.35);
+	box-shadow:var(--shadow-sm);
+}
+
+.testimonios button{
+	position:relative;
+	background:transparent;
+	border:1.5px solid rgba(255,255,255,.65);
+	color:#fff;
+	border-radius:var(--radius-pill);
+	padding:.6rem 1.6rem;
+	font-weight:600;
+	transition:.2s ease;
+}
+
+.testimonios button:hover{
+	background:#fff;
+	color:var(--primary);
+}
+
+/*---------------------------------------------
+  MENOS DE 992px: EL BANNER INTERIOR SE OCULTA
+  (clase d-none d-lg-block en el HTML)
+  La cabecera pasa a ir sobre fondo claro.
+---------------------------------------------*/
+
+@media (max-width:991px){
+
+	.infoHabitacion .colIzqHabitaciones{
+		margin-top:calc(var(--header-h) + 20px) !important;
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a,
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a h5{
+		color:var(--primary) !important;
+		opacity:1;
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a:hover,
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion a:hover h5{
+		color:var(--accent-dark) !important;
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion .categoria{
+		color:var(--ink) !important;
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav{
+		background:var(--bg-soft);
+		border:1px solid var(--line);
+		-webkit-backdrop-filter:none;
+		backdrop-filter:none;
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li a{
+		color:var(--text) !important;
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li a:hover{
+		color:var(--primary) !important;
+		background:rgba(30,95,116,.1);
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li a.active{
+		color:#ffffff !important;
+		background:var(--primary);
+	}
+}
+
+/*---------------------------------------------
+  TABLET / MÓVIL
+---------------------------------------------*/
+
+@media (max-width:768px){
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav{
+		border-radius:var(--radius);
+	}
+
+	.infoHabitacion .colIzqHabitaciones .cabeceraHabitacion ul.nav li a{
+		font-size:.84rem;
+		padding:.5rem .6rem;
+		white-space:normal;
+	}
+
+	.infoHabitacion .descripcionHabitacion h1{ font-size:1.6rem; }
+
+	.testimonios h1{ font-size:1.6rem; }
+}

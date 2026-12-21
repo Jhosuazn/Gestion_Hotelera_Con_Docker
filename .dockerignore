@@ -1,0 +1,25 @@
+.git
+.gitignore
+.env
+.env.*
+config.local.php
+config.local.example.php
+ACCESOS-DOCKER.local.md
+**/client_secret*.json
+**/node_modules
+.idea
+.vscode
+storage
+respaldos-docker
+entrega
+.playwright-cli
+test-results
+respaldo-*.sql
+**/*.log
+**/*.bak
+**/*.old
+**/*.orig
+**/Thumbs.db
+**/.DS_Store
+# vendor se instala dentro de la imagen desde composer.lock; no se copia del host.
+extensiones/vendor

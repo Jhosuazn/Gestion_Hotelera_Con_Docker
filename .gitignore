@@ -1,0 +1,23 @@
+# Configuración local con credenciales (no debe subirse a producción pública)
+/config.local.php
+/storage/
+/respaldo-*.sql
+/.env
+/respaldos-docker/
+/ACCESOS-DOCKER.local.md
+/entrega/
+/.playwright-cli/
+/test-results/
+
+# Dependencias y temporales
+/extensiones/vendor/
+/node_modules/
+*.log
+*.bak
+*.tmp
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

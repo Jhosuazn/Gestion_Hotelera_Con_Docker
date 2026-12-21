@@ -1,0 +1,59 @@
+Options -Indexes
+
+ServerSignature Off
+
+#=============================================
+# NO EXPONER ARCHIVOS SENSIBLES POR HTTP
+# config.php contiene las claves de Google,
+# SMTP y de la base de datos.
+#=============================================
+<FilesMatch "^(config(?:\.local(?:\.example)?)?\.php|client_secret\.json|composer\.(json|lock)|.*\.sql|.*\.log|.*\.corrupto|.*\.bak|.*\.old|.*\.orig|.*\.env)$">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
+
+#=============================================
+# CABECERAS DE SEGURIDAD
+#=============================================
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+	Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+RewriteEngine On
+
+RewriteRule (^|/)\. - [F,L]
+
+#=============================================
+# BLOQUEO DE CARPETAS INTERNAS
+#=============================================
+RewriteRule ^(?:app|database|extensiones|tests|scripts|storage)(?:/|$) - [F,L,NC]
+
+#=============================================
+# RECURSOS Y AJAX: URL PÚBLICAS -> app/
+# (el HTML, CSS y JS existentes conservan sus rutas)
+#=============================================
+RewriteRule ^vistas/(css|js|img)/(.+)$ app/Vistas/Cliente/$1/$2 [END]
+RewriteRule ^backend/vistas/(css|js|img)/(.+)$ app/Vistas/Admin/$1/$2 [END]
+RewriteRule ^ajax/([A-Za-z0-9_-]+\.ajax\.php)$ app/Ajax/Cliente/$1 [END]
+RewriteRule ^backend/ajax/([A-Za-z0-9_-]+\.ajax\.php)$ app/Ajax/Admin/$1 [END]
+
+#=============================================
+# PANEL ADMINISTRATIVO
+#=============================================
+RewriteRule ^backend/?$ backend/index.php [END]
+RewriteRule ^backend/([-a-zA-Z0-9/]+)$ backend/index.php?pagina=$1 [QSA,L]
+
+#=============================================
+# SITIO PÚBLICO
+#=============================================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(?!backend(?:/|$))([-a-zA-Z0-9/]+)$ index.php?pagina=$1 [QSA,L]

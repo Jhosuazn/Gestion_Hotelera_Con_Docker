@@ -1,0 +1,276 @@
+/*=============================================
+=============================================
+  PÁGINA DE RESERVAS — HOTEL PORTOBELO
+  Usa los tokens definidos en style.css
+=============================================
+============================================*/
+
+.infoReservas{
+	position:relative;
+	margin-top:-20px;
+}
+
+.infoReservas .colIzqReservas{
+	position:relative;
+	margin-top:-190px;
+	z-index:3;
+}
+
+/*---------------------------------------------
+  CABECERA (sobre el banner interior)
+---------------------------------------------*/
+
+.infoReservas .colIzqReservas .cabeceraReservas{ position:relative; }
+
+.infoReservas .colIzqReservas .cabeceraReservas a,
+.infoReservas .colIzqReservas .cabeceraReservas a h5{
+	color:#ffffff !important;
+	font-size:.78rem;
+	font-weight:600;
+	letter-spacing:.14em;
+	text-transform:uppercase;
+	line-height:1.4;
+	opacity:.85;
+	transition:.2s ease;
+}
+
+.infoReservas .colIzqReservas .cabeceraReservas a:hover,
+.infoReservas .colIzqReservas .cabeceraReservas a:hover h5{
+	color:var(--accent) !important;
+	opacity:1;
+}
+
+.infoReservas .colIzqReservas .cabeceraReservas h1{
+	color:#ffffff !important;
+	font-size:clamp(1.7rem,3vw,2.4rem);
+	font-weight:800;
+	letter-spacing:.12em;
+}
+
+.infoReservas .colIzqReservas .cabeceraReservas h6 a{
+	font-size:.9rem;
+	font-weight:600;
+}
+
+/*---------------------------------------------
+  CALENDARIO
+---------------------------------------------*/
+
+.calendarioReservas{
+	border-radius:var(--radius);
+	box-shadow:var(--shadow-sm);
+}
+
+.calendarioReservas h1{
+	color:var(--ink);
+	font-size:clamp(1.5rem,2.4vw,2rem);
+}
+
+.calendarioReservas ul li{
+	color:var(--muted);
+	font-size:.86rem;
+	letter-spacing:.02em;
+	padding:.1rem 0;
+}
+
+.calendarioReservas #calendar{ margin-top:.5rem; }
+
+/* FullCalendar */
+.calendarioReservas .fc-toolbar h2{
+	font-size:1.35rem;
+	font-weight:800;
+	color:var(--primary);
+	letter-spacing:0;
+}
+
+.calendarioReservas .fc-button{
+	background:var(--primary) !important;
+	background-image:none !important;
+	border:none !important;
+	border-radius:var(--radius-sm) !important;
+	box-shadow:none !important;
+	text-shadow:none !important;
+	padding:.45rem .8rem !important;
+	height:auto !important;
+}
+
+.calendarioReservas .fc-button:hover,
+.calendarioReservas .fc-button:focus{
+	background:var(--primary-2) !important;
+	outline:none !important;
+}
+
+.calendarioReservas .fc-state-active{
+	background:var(--accent) !important;
+	color:#20130a !important;
+}
+
+.calendarioReservas .fc-head th{
+	background:var(--bg-soft) !important;
+	color:var(--muted);
+	font-size:.74rem;
+	font-weight:700;
+	text-transform:uppercase;
+	letter-spacing:.1em;
+	padding:.55rem 0 !important;
+	border-color:var(--line) !important;
+}
+
+.calendarioReservas .fc-day{
+	background:#fff;
+	border-color:var(--line) !important;
+}
+
+.calendarioReservas .fc-day.fc-other-month{ background:var(--bg-soft); }
+
+.calendarioReservas .fc-day-number{
+	color:var(--text);
+	font-size:.9rem;
+	padding:.35rem .5rem;
+	float:right;
+}
+
+.calendarioReservas .fc-day.fc-today .fc-day-number{
+	color:var(--primary);
+	font-weight:800;
+}
+
+.calendarioReservas .fc-event{
+	background:var(--accent);
+	border:none;
+	border-radius:var(--radius-sm);
+	font-size:.78rem;
+	font-weight:600;
+	padding:1px 4px;
+}
+
+.calendarioReservas .infoDisponibilidad{ margin-bottom:.5rem; }
+
+.calendarioReservas .infoDisponibilidad h1{
+	color:var(--ink);
+	font-size:clamp(1.5rem,2.4vw,2rem);
+	margin:0;
+}
+
+.calendarioReservas .infoDisponibilidad h5{
+	color:var(--accent-dark);
+	font-size:1.05rem;
+	font-weight:600;
+	line-height:1.6;
+	margin:0;
+}
+
+.calendarioReservas h6.lead{
+	color:var(--muted);
+	font-size:.95rem;
+	font-weight:400;
+}
+
+/*---------------------------------------------
+  BLOQUE DERECHO (resumen de la reserva)
+---------------------------------------------*/
+
+.colDerReservas h4{
+	color:var(--ink);
+	font-weight:700;
+	font-size:1.1rem;
+}
+
+.colDerReservas h2 strong{ color:var(--accent-dark); letter-spacing:.06em; }
+
+.colDerReservas label{
+	color:var(--muted);
+	font-size:.88rem;
+	font-weight:600;
+	margin-bottom:.3rem;
+}
+
+.colDerReservas .form-control{
+	border:1px solid var(--line);
+	border-radius:var(--radius-sm);
+	background:var(--bg-soft);
+	color:var(--ink);
+	font-size:.95rem;
+}
+
+.colDerReservas .form-control:focus{
+	background:#fff;
+	border-color:var(--primary-2);
+	box-shadow:0 0 0 3px rgba(42,122,148,.14);
+}
+
+.colDerReservas img{
+	border-radius:var(--radius-sm);
+	margin-top:.6rem;
+}
+
+.colDerReservas .precioReserva{
+	color:var(--primary);
+	font-size:2rem;
+	font-weight:800;
+	margin:0;
+	line-height:1.2;
+}
+
+.colDerReservas .pagarReserva{ display:block; }
+
+.colDerReservas .pagarReserva button{
+	background:var(--accent);
+	color:#20130a;
+	border:none;
+	border-radius:var(--radius-pill);
+	font-weight:700;
+	letter-spacing:.04em;
+	padding:.9rem 1rem;
+	box-shadow:0 14px 32px rgba(217,164,65,.32);
+	transition:.22s ease;
+}
+
+.colDerReservas .pagarReserva button:hover{
+	background:var(--accent-dark);
+	transform:translateY(-2px);
+	box-shadow:0 18px 40px rgba(217,164,65,.42);
+}
+
+/*---------------------------------------------
+  MENOS DE 992px: EL BANNER INTERIOR SE OCULTA
+  (clase d-none d-lg-block en el HTML)
+  La cabecera pasa a ir sobre fondo claro.
+---------------------------------------------*/
+
+@media (max-width:991px){
+
+	.infoReservas .colIzqReservas{
+		margin-top:calc(var(--header-h) + 20px) !important;
+	}
+
+	.infoReservas .colIzqReservas .cabeceraReservas a,
+	.infoReservas .colIzqReservas .cabeceraReservas a h5{
+		color:var(--primary) !important;
+		opacity:1;
+	}
+
+	.infoReservas .colIzqReservas .cabeceraReservas a:hover,
+	.infoReservas .colIzqReservas .cabeceraReservas a:hover h5{
+		color:var(--accent-dark) !important;
+	}
+
+	.infoReservas .colIzqReservas .cabeceraReservas h1{
+		color:var(--ink) !important;
+	}
+}
+
+/*---------------------------------------------
+  TABLET / MÓVIL
+---------------------------------------------*/
+
+@media (max-width:768px){
+
+	.infoReservas .colIzqReservas .cabeceraReservas h1{ font-size:1.5rem; }
+
+	.calendarioReservas .fc-toolbar h2{ font-size:1.1rem; }
+
+	.calendarioReservas ul li{ font-size:.8rem; }
+
+	.colDerReservas .precioReserva{ font-size:1.6rem; }
+}

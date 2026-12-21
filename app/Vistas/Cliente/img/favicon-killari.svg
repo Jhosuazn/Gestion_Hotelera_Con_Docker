@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Killari B&amp;B">
+  <g fill="none" stroke="#e8c37a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="100" cy="52" r="18" fill="#e8c37a" stroke="none"/>
+    <path d="M100 18v-10M100 86v10M66 52H56M144 52h10M76 28l-7-7M124 28l7-7M76 76l-7 7M124 76l7 7" opacity=".9"/>
+    <path d="M8 126 58 72l22 23 30-37 44 68"/>
+    <path d="M28 126 70 88l18 17 24-29 30 50" opacity=".55"/>
+    <path d="M92 126h16" opacity=".8"/>
+  </g>
+</svg>

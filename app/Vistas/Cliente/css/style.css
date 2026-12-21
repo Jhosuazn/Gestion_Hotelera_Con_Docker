@@ -1,0 +1,823 @@
+/*=============================================
+=============================================
+  SISTEMA DE DISEÑO — HOTEL PORTOBELO
+  Limpio · cohesivo · moderno
+=============================================
+=============================================*/
+:root{
+	--ink:#16202B;
+	--primary:#1E5F74;
+	--primary-2:#2A7A94;
+	--primary-dark:#133F4F;
+	--accent:#D9A441;
+	--accent-dark:#B9852C;
+	--text:#4A5560;
+	--muted:#7A8794;
+	--bg:#FFFFFF;
+	--bg-soft:#F6F8FA;
+	--line:#E6EBEF;
+	--white:#FFFFFF;
+
+	--radius:14px;
+	--radius-sm:9px;
+	--radius-pill:50px;
+
+	--shadow-xs:0 1px 3px rgba(22,32,43,.06);
+	--shadow-sm:0 4px 16px rgba(22,32,43,.07);
+	--shadow:0 14px 40px rgba(22,32,43,.12);
+	--shadow-lg:0 28px 64px rgba(22,32,43,.18);
+
+	--maxw:1180px;
+	--header-h:72px;
+	--section-y:clamp(3.5rem, 7vw, 6rem);
+}
+
+*{ font-family:'Ubuntu',sans-serif; scroll-behavior:smooth; }
+
+body{
+	color:var(--text);
+	line-height:1.7;
+	background:var(--bg);
+	overflow-x:hidden;
+}
+
+h1,h2,h3,h4,h5,h6,input,textarea,select,button{
+	font-family:'Open Sans',sans-serif;
+	color:var(--ink);
+	letter-spacing:-.01em;
+}
+
+h1,h2{ font-weight:800; line-height:1.12; }
+h3,h4,h5,h6{ font-weight:700; }
+
+ul,ol{ list-style:none; margin:0; padding:0; }
+a:visited,a:link,a:focus,a:hover,a:active{ list-style:none; text-decoration:none; color:inherit; }
+
+img{ max-width:100%; }
+
+.fc-today{ background:transparent !important; }
+
+section,.habitaciones,.planes,.recorridoPueblo,.restaurante{ scroll-margin-top:calc(var(--header-h) + 20px); }
+
+.container{ max-width:var(--maxw); }
+
+/*---------------------------------------------
+  CABECERAS DE SECCIÓN
+---------------------------------------------*/
+.section-head{
+	text-align:center;
+	max-width:720px;
+	margin:0 auto clamp(2.5rem,5vw,3.75rem);
+}
+
+.section-eyebrow{
+	display:inline-block;
+	color:var(--accent-dark);
+	text-transform:uppercase;
+	letter-spacing:.28em;
+	font-size:.75rem;
+	font-weight:700;
+	margin-bottom:.9rem;
+}
+
+.section-eyebrow.light{ color:var(--accent); }
+
+.section-title{
+	font-size:clamp(1.9rem,3.6vw,2.9rem);
+	color:var(--ink);
+	margin:0 0 .85rem;
+}
+
+.section-sub{
+	color:var(--muted);
+	font-size:1.06rem;
+	margin:0;
+}
+
+/*---------------------------------------------
+  HEADER
+---------------------------------------------*/
+/* Solo el header real del sitio (hijo directo de body).
+   Así otros <header> semánticos (ej. .section-head de Planes) NO heredan
+   position:fixed ni z-index y no se clavan encima del hero. */
+body > header{
+	position:fixed;
+	top:0; left:0;
+	width:100%;
+	z-index:1030;
+	background:var(--white);
+	border-bottom:1px solid var(--line);
+	box-shadow:var(--shadow-xs);
+}
+
+body > header .grid-container{
+	display:grid;
+	grid-template-columns:auto 1fr auto auto auto auto;
+	align-items:center;
+	gap:1.4rem;
+	height:var(--header-h);
+	max-width:var(--maxw);
+	margin:0 auto;
+	padding:0 1rem;
+}
+
+body > header .grid-item{ text-align:center; line-height:1; }
+body > header .grid-item img{ display:inline-block; max-height:46px; }
+
+body > header .bloqueReservas{ position:relative; }
+body > header .bloqueReservas .campana-y-reserva{
+	background:var(--bg-soft);
+	cursor:pointer;
+	border-radius:var(--radius-sm);
+	padding:.4rem .6rem;
+	border:1px solid var(--line);
+}
+body > header .bloqueReservas .fa-concierge-bell{ font-size:21px; color:var(--accent-dark); }
+body > header .bloqueReservas .fa-caret-down,
+body > header .bloqueReservas .fa-caret-up{ font-size:19px; color:var(--primary); }
+
+body > header .formReservas{
+	display:none;                 /* oculto por defecto; el JS lo despliega */
+	position:absolute;
+	top:56px; left:0;
+	width:340px;
+	background:var(--white);
+	border:1px solid var(--line);
+	border-radius:var(--radius);
+	box-shadow:var(--shadow-lg);
+	padding:1rem;
+	z-index:5;
+	text-align:left;
+}
+body > header .formReservas .input-group-lg input,
+body > header .formReservas select{ font-size:14px; }
+body > header .formReservas input[type="submit"]{
+	background:var(--primary);
+	color:#fff;
+	border:none;
+	font-size:15px;
+	font-weight:600;
+	border-radius:var(--radius-sm);
+}
+body > header .formReservas input[type="submit"]:hover{ background:var(--primary-2); }
+
+body > header .fa-user{ font-size:21px; color:var(--muted); cursor:pointer; }
+body > header .fa-user:hover{ color:var(--primary); }
+body > header .idiomas span{ cursor:pointer; font-weight:600; color:var(--muted); }
+body > header .idiomas span:hover{ color:var(--primary); }
+body > header .botonMenu i{ font-size:25px; color:var(--primary); cursor:pointer; }
+
+/*---------------------------------------------
+  NAV / MENÚ
+---------------------------------------------*/
+nav.menu{
+	position:fixed;
+	z-index:1025;
+	top:var(--header-h); left:0;
+	width:100%;
+	background:var(--primary);
+	display:none;
+	box-shadow:var(--shadow);
+}
+nav.menu .nav{ max-width:var(--maxw); margin:0 auto; }
+nav.menu li > .nav-link{
+	transition:.2s all;
+	padding:.9rem 1.1rem;
+	letter-spacing:.6px;
+	font-size:.85rem;
+	font-weight:600;
+	text-transform:uppercase;
+	color:rgba(255,255,255,.85);
+	border-bottom:3px solid transparent;
+}
+nav.menu li > .nav-link:hover{
+	background:rgba(255,255,255,.06);
+	color:#fff;
+	border-bottom-color:var(--accent);
+}
+
+.menuMovil{
+	display:none;
+	position:fixed;
+	top:var(--header-h); left:0;
+	background:var(--primary);
+	width:100%;
+	height:90vh;
+	z-index:2;
+	overflow-x:hidden;
+	overflow-y:auto;
+}
+.menuMovil .formReservas{
+	background:rgba(255,255,255,.06);
+	position:relative;
+	top:0; width:100%;
+	padding:1.25rem;
+	border:none;
+	box-shadow:none;
+	border-radius:0;
+	text-align:left;
+}
+.menuMovil .formReservas input[type="button"]{
+	background:var(--accent);
+	color:#fff;
+	font-size:15px;
+	font-weight:600;
+	border:none;
+	border-radius:var(--radius-sm);
+}
+.menuMovil .nav{ background:transparent; }
+.menuMovil .nav-link{ color:rgba(255,255,255,.9); }
+.menuMovil .fa-user{ color:#fff; }
+
+/*---------------------------------------------
+  HERO
+---------------------------------------------*/
+.banner{
+	position:relative;
+	margin-top:var(--header-h);
+	height:calc(100vh - var(--header-h));
+	min-height:540px;
+	overflow:hidden;
+	background:var(--ink);
+	isolation:isolate;
+}
+
+.banner .fade-slider{
+	position:absolute;
+	inset:0;
+	margin-top:0 !important;      /* anula el offset que inyecta plantilla.js */
+	z-index:0;
+}
+
+.banner .fade-slider .slide-inner,
+.banner .fade-slider .slide-area{ height:100%; }
+.banner .fade-slider .slide-area li,
+.banner .fade-slider .slide-area li:first-child{ height:100%; }
+.banner .fade-slider .slide-area li img{
+	height:100%;
+	width:100%;
+	object-fit:cover;
+	display:block;
+	/* Unifica las 4 fotos: baja un poco saturación y brillo para que ninguna
+	   "grite" más que otra y el conjunto se vea cohesionado y premium. */
+	filter:saturate(.88) brightness(.92) contrast(1.02);
+}
+
+.hero-overlay{
+	position:relative;
+	z-index:2;
+	height:100%;
+	display:flex;
+	align-items:center;
+	pointer-events:none;
+	/* Velo parejo: oscurece toda la foto para que el texto siempre se lea,
+	   sin dejar media pantalla "confusa" con zonas claras y oscuras. */
+	background:
+		linear-gradient(90deg, rgba(9,24,34,.88) 0%, rgba(9,24,34,.72) 55%, rgba(9,24,34,.62) 100%),
+		linear-gradient(180deg, rgba(9,24,34,.35) 0%, rgba(9,24,34,.15) 45%, rgba(9,24,34,.45) 100%);
+}
+
+.hero-content{
+	pointer-events:auto;
+	max-width:780px;   /* deja que "Descansa donde el mar" entre en una línea */
+	text-align:left;
+}
+.hero-content.container{
+	margin-left:max(1.25rem, calc((100% - var(--maxw)) / 2));
+	margin-right:auto;
+}
+
+.hero-eyebrow{
+	display:inline-block;
+	color:var(--accent);
+	text-transform:uppercase;
+	letter-spacing:.32em;
+	font-size:.78rem;
+	font-weight:700;
+	margin-bottom:1.1rem;
+}
+
+.hero-title{
+	color:#fff;
+	font-size:clamp(2.4rem,5.4vw,4.2rem);
+	line-height:1.05;
+	margin:0 0 1.1rem;
+	text-shadow:0 6px 30px rgba(0,0,0,.35);
+}
+.hero-title span{ color:var(--accent); }
+
+.hero-sub{
+	color:rgba(255,255,255,.9);
+	font-size:clamp(1rem,1.4vw,1.15rem);
+	max-width:520px;
+	margin:0 0 2rem;
+}
+
+.hero-cta{ display:flex; flex-wrap:wrap; gap:1rem; }
+
+/* a.hero-btn-* : especificidad suficiente para ganarle al reset a:link */
+a.hero-btn-primary{
+	background:var(--accent);
+	color:#20130a;
+	border:none;
+	font-weight:700;
+	letter-spacing:.4px;
+	padding:.85rem 2rem;
+	border-radius:var(--radius-pill);
+	box-shadow:0 14px 34px rgba(217,164,65,.35);
+	transition:.22s ease;
+}
+a.hero-btn-primary:hover{
+	background:var(--accent-dark);
+	color:#20130a;
+	transform:translateY(-3px);
+	box-shadow:0 20px 44px rgba(217,164,65,.45);
+}
+
+a.hero-btn-ghost{
+	border:1.5px solid rgba(255,255,255,.7);
+	color:#fff;
+	font-weight:600;
+	padding:.85rem 2rem;
+	border-radius:var(--radius-pill);
+	background:rgba(255,255,255,.06);
+	backdrop-filter:blur(2px);
+	transition:.22s ease;
+}
+a.hero-btn-ghost:hover{
+	background:#fff;
+	color:var(--primary);
+	transform:translateY(-3px);
+}
+
+.banner .verMas{
+	position:absolute;
+	bottom:26px; left:50%;
+	transform:translateX(-50%);
+	width:52px; height:52px;
+	line-height:52px;
+	background:rgba(255,255,255,.95);
+	color:var(--primary);
+	border-radius:50%;
+	font-size:22px;
+	cursor:pointer;
+	box-shadow:var(--shadow);
+	transition:.25s ease;
+	z-index:3;
+}
+.banner .verMas:hover{
+	background:var(--accent);
+	color:#fff;
+	transform:translateX(-50%) translateY(-5px);
+}
+
+/*---------------------------------------------
+  PLANES
+---------------------------------------------*/
+.planes{ background:var(--bg); padding:var(--section-y) 0; }
+
+.planes-grid{
+	display:grid;
+	grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+	gap:1.75rem;
+}
+
+/* figure: portador de datos del modal, invisible */
+.plan-card__data{
+	position:absolute;
+	width:1px; height:1px;
+	margin:-1px; padding:0;
+	overflow:hidden;
+	opacity:0;
+	pointer-events:none;
+	border:0;
+}
+
+.plan-card{
+	position:relative;
+	overflow:hidden;
+	background:var(--white);
+	border:1px solid var(--line);
+	border-radius:var(--radius);
+	box-shadow:var(--shadow-sm);
+	cursor:pointer;
+	display:flex;
+	flex-direction:column;
+	transition:.28s ease;
+}
+
+.plan-card:hover{
+	transform:translateY(-8px);
+	box-shadow:var(--shadow-lg);
+	border-color:transparent;
+}
+
+.plan-card img{
+	display:block;
+	width:100%;
+	height:230px;
+	object-fit:cover;
+	transition:.5s ease;
+}
+.plan-card:hover img{ transform:scale(1.06); }
+
+.plan-card__body{
+	padding:1.35rem 1.5rem 1.5rem;
+	display:flex;
+	flex-direction:column;
+	gap:.35rem;
+}
+
+.plan-card__tag{
+	color:var(--accent-dark);
+	text-transform:uppercase;
+	letter-spacing:.18em;
+	font-size:.7rem;
+	font-weight:700;
+}
+
+.plan-card__body h3{
+	margin:0;
+	font-size:1.35rem;
+	color:var(--ink);
+	text-transform:capitalize;
+}
+
+.plan-card__cta{
+	margin-top:.65rem;
+	color:var(--primary);
+	font-weight:700;
+	font-size:.85rem;
+	text-transform:uppercase;
+	letter-spacing:.5px;
+	display:inline-flex;
+	align-items:center;
+	gap:.5rem;
+	transition:.2s ease;
+}
+.plan-card__cta i{ transition:.2s ease; }
+.plan-card:hover .plan-card__cta{ color:var(--accent-dark); }
+.plan-card:hover .plan-card__cta i{ transform:translateX(4px); }
+
+.planesMovil{ background:var(--white); padding:1rem; }
+.planesMovil li{ overflow:hidden; border-radius:var(--radius-sm); }
+.planesMovil img{ width:200% !important; }
+.planesMovil h6{ padding-top:.6rem; color:var(--primary); font-weight:700; }
+
+/*---------------------------------------------
+  HABITACIONES
+---------------------------------------------*/
+.habitaciones{ background:var(--bg-soft); padding:var(--section-y) 0; }
+.habitaciones h1,
+.habitaciones .section-title{ text-align:center; font-size:clamp(1.9rem,3.6vw,2.9rem); color:var(--ink); }
+.habitaciones .text-muted{ text-align:center; margin-bottom:2.75rem; color:var(--muted); }
+
+.habitaciones .row{ max-width:var(--maxw); margin:0 auto; }
+.habitaciones .row div[class*="col"] figure{
+	position:relative;
+	overflow:hidden;
+	background:var(--white);
+	border:1px solid var(--line);
+	border-radius:var(--radius);
+	box-shadow:var(--shadow-sm);
+	height:100%;
+	display:flex;
+	flex-direction:column;
+	transition:.28s ease;
+}
+.habitaciones .row div[class*="col"] figure:hover{ transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+
+.habitaciones .row div[class*="col"] figure img{
+	height:220px;
+	object-fit:cover;
+	width:100%;
+	transition:.5s ease;
+}
+.habitaciones .row div[class*="col"] figure:hover img{ transform:scale(1.06); }
+
+.habitaciones .row div[class*="col"] figure h1{
+	position:absolute;
+	top:188px; left:50%;
+	transform:translate(-50%,-50%);
+	background:var(--primary) !important;  /* unifica el color de las 3 categorías */
+	color:#fff;
+	font-size:.8rem;
+	font-weight:700;
+	padding:.45rem 1.1rem;
+	border-radius:var(--radius-pill);
+	text-transform:uppercase;
+	letter-spacing:1.2px;
+	box-shadow:var(--shadow);
+	z-index:2;
+}
+
+.habitaciones .row div[class*="col"] figure p{
+	color:var(--muted);
+	padding:1.6rem 1.5rem 1rem;
+	margin:0;
+	font-size:.9rem;
+	flex-grow:1;
+}
+
+.habitaciones .row div[class*="col"] figure h3{
+	background:var(--bg-soft);
+	color:var(--accent-dark);
+	margin:0;
+	padding:.9rem 1.5rem;
+	font-size:1.05rem;
+	font-weight:700;
+	border-top:1px solid var(--line);
+}
+
+.habitaciones .row div[class*="col"] figure h5{
+	margin:0;
+	padding:1rem 1.5rem;
+	color:var(--primary);
+	font-size:.85rem;
+	font-weight:700;
+	text-transform:uppercase;
+	letter-spacing:.5px;
+	border-top:1px solid var(--line);
+	transition:.2s ease;
+}
+.habitaciones .row div[class*="col"] figure h5:hover{ background:rgba(30,95,116,.06); }
+
+/*---------------------------------------------
+  RECORRIDO POR EL PUEBLO
+---------------------------------------------*/
+.recorridoPueblo{ background:var(--white); padding:var(--section-y) 0; }
+.recorridoPueblo > .container > h1{
+	text-align:center;
+	font-size:clamp(1.9rem,3.6vw,2.9rem);
+	color:var(--ink);
+	margin:0 0 2.5rem;
+}
+
+.recorridoPueblo .slidePueblo{ max-width:var(--maxw); margin:0 auto; padding:0 1rem; }
+
+.recorridoPueblo .grid-container{
+	display:grid;
+	grid-template-columns:1.3fr 1fr;
+	grid-template-rows:auto auto;
+	gap:1.5rem 2rem;
+	align-items:start;
+}
+.recorridoPueblo .rec-media{ grid-column:1; grid-row:1 / span 2; }
+.recorridoPueblo .rec-media img{
+	width:100%;
+	height:100%;
+	min-height:380px;
+	object-fit:cover;
+	border-radius:var(--radius);
+	box-shadow:var(--shadow);
+}
+.recorridoPueblo .rec-small{ grid-column:2; grid-row:1; }
+.recorridoPueblo .rec-small img{
+	width:100%;
+	height:200px;
+	object-fit:cover;
+	border-radius:var(--radius);
+	box-shadow:var(--shadow-sm);
+}
+.recorridoPueblo .rec-texto{ grid-column:2; grid-row:2; }
+.recorridoPueblo .rec-texto h1{ font-size:1.6rem; color:var(--ink); margin:.35rem 0 .75rem; }
+.recorridoPueblo .rec-texto p{ color:var(--muted); margin:0; }
+
+.recorridoPueblo .prev,
+.recorridoPueblo .next{
+	position:absolute;
+	top:50%;
+	transform:translateY(-50%);
+	z-index:5;
+	width:46px; height:46px;
+	line-height:46px;
+	background:var(--white);
+	border-radius:50%;
+	text-align:center;
+	box-shadow:var(--shadow);
+}
+.recorridoPueblo .prev{ left:-8px; }
+.recorridoPueblo .next{ right:-8px; }
+.recorridoPueblo .prev i,
+.recorridoPueblo .next i{ color:var(--primary) !important; }
+
+/*---------------------------------------------
+  RESTAURANTE
+---------------------------------------------*/
+.fondoRestaurante{ display:none; }
+
+.restaurante{ background:var(--bg-soft); padding:var(--section-y) 0; }
+
+.restaurante .grid-container{
+	display:grid;
+	grid-template-columns:1fr;
+	gap:1.75rem;
+	max-width:920px;
+	margin:0 auto;
+	padding:0 1rem;
+}
+
+.restaurante .bloqueRestaurante{
+	position:relative;
+	text-align:center;
+	background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+	color:#fff;
+	border-radius:var(--radius);
+	padding:3.5rem 2.5rem;
+	box-shadow:var(--shadow-lg);
+	overflow:hidden;
+}
+.restaurante .bloqueRestaurante::after{
+	content:'';
+	position:absolute;
+	top:-60px; right:-60px;
+	width:220px; height:220px;
+	background:radial-gradient(circle, rgba(217,164,65,.35) 0%, rgba(217,164,65,0) 70%);
+	border-radius:50%;
+}
+.restaurante .bloqueRestaurante h1{ color:#fff; font-size:clamp(1.9rem,3.6vw,2.6rem); margin:.5rem 0 1rem; position:relative; z-index:1; }
+.restaurante .bloqueRestaurante p{ color:rgba(255,255,255,.85); max-width:620px; margin:0 auto 1.75rem; position:relative; z-index:1; }
+.restaurante .bloqueRestaurante .section-eyebrow,
+.restaurante .bloqueRestaurante .verCarta{ position:relative; z-index:1; }
+
+.restaurante .verCarta{
+	background:var(--accent);
+	color:#20130a;
+	border:none;
+	font-weight:700;
+	letter-spacing:.5px;
+	padding:.75rem 2rem;
+	border-radius:var(--radius-pill);
+	transition:.22s ease;
+}
+.restaurante .verCarta:hover{ background:#fff; color:var(--primary); transform:translateY(-3px); }
+
+.restaurante .carta{ border-radius:var(--radius); }
+/* El JS oculta/muestra estos divs con slideToggle; forzamos altura automática
+   para que el acordeón no se quede recortado en 0px. */
+.restaurante .carta .row{
+	border-radius:var(--radius);
+	height:auto !important;
+	overflow:visible !important;
+}
+.restaurante .carta .row p{ color:#fff; font-size:.95rem; }
+.restaurante .carta .row img{ box-shadow:var(--shadow); }
+.restaurante .volverCarta{
+	background:var(--accent) !important;
+	color:#20130a !important;
+	border:none;
+	font-weight:700;
+	padding:.6rem 1.75rem;
+	border-radius:var(--radius-pill);
+}
+
+/*---------------------------------------------
+  CONTÁCTENOS
+---------------------------------------------*/
+.contactenos{ background:var(--white); padding:var(--section-y) 0; }
+.contactenos h1,
+.contactenos .section-title{ text-align:center; font-size:clamp(1.9rem,3.6vw,2.9rem); color:var(--ink); margin-bottom:.5rem; }
+.contactenos .subtitulo{ text-align:center; color:var(--muted); margin-bottom:2.5rem; }
+.contactenos .container{ max-width:840px; }
+.contactenos form{
+	background:var(--white);
+	border:1px solid var(--line);
+	border-radius:var(--radius);
+	box-shadow:var(--shadow);
+	padding:2.75rem;
+}
+.contactenos .form-control{
+	border:1px solid var(--line);
+	border-radius:var(--radius-sm);
+	padding:.85rem 1.1rem;
+	font-size:.95rem;
+	background:var(--bg-soft);
+}
+.contactenos .form-control:focus{
+	border-color:var(--primary-2);
+	background:#fff;
+	box-shadow:0 0 0 .15rem rgba(42,122,148,.14);
+}
+.contactenos .btn-dark{
+	background:var(--primary);
+	color:#fff;
+	border:none;
+	border-radius:var(--radius-pill);
+	padding:.8rem 2.25rem;
+	font-weight:700;
+	letter-spacing:.5px;
+	transition:.22s ease;
+}
+.contactenos .btn-dark:hover{ background:var(--accent); color:#20130a; transform:translateY(-3px); }
+
+/*---------------------------------------------
+  MAPA
+---------------------------------------------*/
+.mapa{
+	position:relative;
+	background:var(--bg-soft);
+}
+.mapa .mapa-link{ display:block; }
+.mapa .mapa-link img{ display:block; width:100%; height:480px; object-fit:cover; }
+.mapa iframe{ display:block; width:100%; height:480px; border:0; }
+.mapa .info{
+	color:var(--ink);
+	position:absolute;
+	width:360px;
+	right:7%; top:50%;
+	transform:translateY(-50%);
+	background:var(--white);
+	border-radius:var(--radius);
+	box-shadow:var(--shadow-lg);
+	padding:2rem;
+	border-top:4px solid var(--accent);
+	z-index:2;
+}
+.mapa .info h3{ font-weight:700; color:var(--primary); margin:0 0 .75rem; text-transform:uppercase; letter-spacing:.08em; }
+.mapa .info p{ margin:0 0 .9rem; font-size:.95rem; color:var(--text); }
+.mapa .info p:last-child{ margin-bottom:0; }
+
+/*---------------------------------------------
+  FOOTER
+---------------------------------------------*/
+footer{ background:var(--ink); border-top:4px solid var(--accent); }
+footer .grid-container{
+	display:grid;
+	grid-template-columns:1fr 2fr 1fr;
+	align-items:center;
+	gap:1rem;
+	padding:2.25rem 1rem;
+	max-width:var(--maxw);
+	margin:0 auto;
+}
+footer .grid-item{ text-align:center; color:rgba(255,255,255,.8); }
+footer p{ margin:0; font-size:.9rem; }
+footer ul{ margin:0; padding:0; display:flex; justify-content:center; gap:1.25rem; }
+footer ul li a i{ color:rgba(255,255,255,.75); transition:.22s ease; font-size:1.25rem; }
+footer ul li a i:hover{ color:var(--accent); transform:translateY(-4px); }
+
+.redesMovil{
+	visibility:hidden;
+	position:fixed;
+	bottom:0; left:0;
+	z-index:2;
+	width:100%;
+	background:var(--primary);
+	box-shadow:0 -4px 20px rgba(0,0,0,.12);
+}
+
+/*---------------------------------------------
+  SCROLL UP
+---------------------------------------------*/
+#scrollUp{
+	bottom:20px; right:20px;
+	width:50px; height:50px;
+	background:url(../img/flecha.jpg);
+	border-radius:50%;
+}
+
+/*---------------------------------------------
+  RESPONSIVE
+---------------------------------------------*/
+@media (max-width:992px){
+	nav.menu{ display:none !important; }
+	.hero-overlay{ background:linear-gradient(180deg, rgba(12,32,43,.78) 0%, rgba(12,32,43,.55) 100%); }
+}
+
+@media (max-width:768px){
+	:root{ --header-h:64px; }
+
+	.banner{ height:calc(100vh - var(--header-h)); min-height:460px; }
+	.hero-content{ text-align:left; }
+	.hero-cta{ gap:.75rem; }
+	.hero-btn-primary,.hero-btn-ghost{ padding:.75rem 1.5rem; font-size:.95rem; }
+
+	body > header .grid-container{ grid-template-columns:1fr auto; gap:.5rem; padding:0 .75rem; }
+
+	/* El título del hero fluye natural: sin salto forzado */
+	.hero-title br{ display:none; }
+
+	/* En móvil mostramos las tarjetas de plan (antes quedaban ocultas y la
+	   sección se veía vacía) y ocultamos el slider duplicado. */
+	.planes .grid-item{ display:flex !important; }
+	.planesMovil{ display:none !important; }
+
+	.planes-grid{ grid-template-columns:1fr; }
+
+	.recorridoPueblo .grid-container{ grid-template-columns:1fr; }
+	.recorridoPueblo .rec-media,
+	.recorridoPueblo .rec-small,
+	.recorridoPueblo .rec-texto{ grid-column:auto; grid-row:auto; }
+	.recorridoPueblo .rec-media img{ min-height:260px; }
+	.recorridoPueblo .rec-small{ display:none; }
+
+	.restaurante .bloqueRestaurante{ padding:2.5rem 1.5rem; }
+
+	.contactenos input{ width:100% !important; margin:6px 0 !important; }
+	.contactenos form{ padding:1.5rem; }
+
+	.mapa .info{ position:absolute; width:88%; left:50%; top:60px; transform:translateX(-50%); min-height:auto; }
+
+	footer .grid-container{ grid-template-columns:1fr; gap:1.25rem; }
+	.redesMovil{ visibility:visible; }
+}

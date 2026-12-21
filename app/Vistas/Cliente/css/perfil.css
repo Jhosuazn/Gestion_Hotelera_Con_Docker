@@ -1,0 +1,199 @@
+/*=============================================
+=============================================
+  PÁGINA DE PERFIL — HOTEL PORTOBELO
+  Usa los tokens definidos en style.css
+=============================================
+============================================*/
+
+.infoPerfil{
+	position:relative;
+	margin-top:-20px;
+}
+
+.infoPerfil .colIzqPerfil{
+	position:relative;
+	margin-top:-190px;
+	z-index:3;
+}
+
+/*---------------------------------------------
+  CABECERA (sobre el banner interior)
+---------------------------------------------*/
+
+.infoPerfil .colIzqPerfil .cabeceraPerfil{ position:relative; }
+
+.infoPerfil .colIzqPerfil .cabeceraPerfil a,
+.infoPerfil .colIzqPerfil .cabeceraPerfil a h5{
+	color:#ffffff !important;
+	font-size:.78rem;
+	font-weight:600;
+	letter-spacing:.14em;
+	text-transform:uppercase;
+	line-height:1.4;
+	opacity:.85;
+	transition:.2s ease;
+}
+
+.infoPerfil .colIzqPerfil .cabeceraPerfil a:hover,
+.infoPerfil .colIzqPerfil .cabeceraPerfil a:hover h5{
+	color:var(--accent) !important;
+	opacity:1;
+}
+
+.infoPerfil .colIzqPerfil .cabeceraPerfil h1{
+	color:#ffffff !important;
+	font-size:clamp(1.5rem,2.4vw,2rem);
+	font-weight:800;
+	letter-spacing:.14em;
+}
+
+/*---------------------------------------------
+  TARJETA DE DATOS DEL USUARIO
+---------------------------------------------*/
+
+.colIzqPerfil .descripcionPerfil{
+	border-right:1px solid var(--line);
+}
+
+.colIzqPerfil .descripcionPerfil .imgPerfil{
+	position:relative;
+	width:120px;
+	height:120px;
+	border-radius:100%;
+	overflow:hidden;
+	left:50%;
+	transform:translate(-50%,0);
+	border:4px solid #fff;
+	box-shadow:var(--shadow-sm);
+}
+
+.colIzqPerfil .descripcionPerfil .card{
+	border:1px solid var(--line);
+	border-radius:var(--radius);
+	box-shadow:var(--shadow-xs);
+	overflow:hidden;
+}
+
+.colIzqPerfil .descripcionPerfil .card-header{
+	background:var(--bg-soft);
+	border-bottom:1px solid var(--line);
+}
+
+.colIzqPerfil .descripcionPerfil .card-header a{
+	font-family:'Open Sans',sans-serif;
+	font-weight:700;
+	color:var(--ink);
+	font-size:1.05rem;
+	line-height:2.4rem;
+}
+
+.colIzqPerfil .descripcionPerfil ul.card-body{
+	height:auto !important;
+	padding:0;
+}
+
+.colIzqPerfil .descripcionPerfil .card ul li.misReservas{
+	font-family:'Open Sans',sans-serif;
+	font-weight:500;
+	color:var(--text);
+	font-size:1rem;
+	line-height:3.2rem;
+	border-top:1px solid var(--line);
+	padding:0 1.25rem;
+	transition:.2s ease;
+}
+
+.colIzqPerfil .descripcionPerfil .card ul li.misReservas:hover{
+	background:var(--bg-soft);
+	color:var(--primary);
+}
+
+/*---------------------------------------------
+  TABLA DE RESERVAS
+---------------------------------------------*/
+
+.colDerPerfil{ transition:.3s all; }
+
+.colDerPerfil h1{ color:var(--ink); }
+
+.colDerPerfil thead{
+	background-color:var(--primary);
+	color:#fff;
+}
+
+.colDerPerfil thead tr th{
+	font-family:'Open Sans',sans-serif;
+	font-weight:600;
+	font-size:.88rem;
+	letter-spacing:.06em;
+	text-transform:uppercase;
+	border:none;
+	line-height:3rem;
+}
+
+.colDerPerfil tbody tr td{
+	font-size:.92rem;
+	color:var(--text);
+	vertical-align:middle;
+	border-color:var(--line);
+}
+
+.table-striped tbody tr:nth-of-type(odd){
+	background-color:#F6F8FA !important;
+}
+
+.colDerPerfil table{ border-radius:var(--radius); overflow:hidden; }
+
+.colDerPerfil tbody tr td button{
+	border-radius:var(--radius-pill) !important;
+	border:none;
+	font-size:.82rem;
+	font-weight:600;
+	padding:.4rem 1rem;
+	transition:.2s ease;
+}
+
+.colDerPerfil tbody tr td button:hover{ transform:translateY(-2px); }
+
+/*---------------------------------------------
+  MENOS DE 992px: EL BANNER INTERIOR SE OCULTA
+  (clase d-none d-lg-block en el HTML)
+  La cabecera pasa a ir sobre fondo claro.
+---------------------------------------------*/
+
+@media (max-width:991px){
+
+	.infoPerfil .colIzqPerfil{
+		margin-top:calc(var(--header-h) + 40px) !important;
+	}
+
+	.infoPerfil .colIzqPerfil .cabeceraPerfil a,
+	.infoPerfil .colIzqPerfil .cabeceraPerfil a h5{
+		color:var(--primary) !important;
+		opacity:1;
+	}
+
+	.infoPerfil .colIzqPerfil .cabeceraPerfil a:hover,
+	.infoPerfil .colIzqPerfil .cabeceraPerfil a:hover h5{
+		color:var(--accent-dark) !important;
+	}
+
+	.infoPerfil .colIzqPerfil .cabeceraPerfil h1{
+		color:var(--ink) !important;
+	}
+
+	.colIzqPerfil .descripcionPerfil{ border-right:0; }
+}
+
+/*---------------------------------------------
+  TABLET / MÓVIL
+---------------------------------------------*/
+
+@media (max-width:768px){
+
+	.infoPerfil .colIzqPerfil .cabeceraPerfil h1{ font-size:1.5rem; }
+
+	.table-striped{ display:none; }
+
+	.colIzqPerfil .d-flex button{ border-radius:var(--radius-pill); }
+}
